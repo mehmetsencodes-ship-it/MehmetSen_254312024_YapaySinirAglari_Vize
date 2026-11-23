@@ -12,6 +12,11 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 from PIL import Image as PILImage
+import re
+import docx
+from docx.shared import Cm, Pt, RGBColor
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.table import WD_TABLE_ALIGNMENT
 
 ROOT = Path(__file__).resolve().parents[1]
 R, F = ROOT / "results", ROOT / "figures"
@@ -29,7 +34,36 @@ title = ParagraphStyle("ti", fontName="Bold", fontSize=20, leading=26, alignment
 sub = ParagraphStyle("su", fontName="Body", fontSize=12, leading=18, alignment=1)
 
 S = []
-P = lambda t, s=body: S.append(Paragraph(t, s))
+D = docx.Document()
+sec = D.sections[0]
+sec.page_width, sec.page_height = Cm(21), Cm(29.7)
+sec.left_margin = sec.right_margin = Cm(2); sec.top_margin = sec.bottom_margin = Cm(1.8)
+D.styles["Normal"].font.name = "Arial"; D.styles["Normal"].font.size = Pt(10)
+
+
+def _runs(par, text, bold=False, italic=False, size=None):
+    text = text.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+    for tok in re.split(r"(</?[bi]>)", text):
+        if tok == "<b>": bold = True
+        elif tok == "</b>": bold = False
+        elif tok == "<i>": italic = True
+        elif tok == "</i>": italic = False
+        elif tok:
+            r = par.add_run(tok); r.bold, r.italic = bold, italic
+            if size: r.font.size = Pt(size)
+
+
+def P(t, s=body):
+    S.append(Paragraph(t, s))
+    if s is h1:
+        hp = D.add_heading(level=1); _runs(hp, t, bold=True)
+    elif s is h2:
+        hp = D.add_heading(level=2); _runs(hp, t, bold=True)
+    else:
+        dp = D.add_paragraph()
+        if s in (title, sub): dp.alignment = WD_ALIGN_PARAGRAPH.CENTER; _runs(dp, t, size=20 if s is title else 12, bold=s is title)
+        elif s is cap: _runs(dp, t, italic=True, size=8.5)
+        else: dp.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY; _runs(dp, t)
 H1 = lambda t: P(t, h1)
 H2 = lambda t: P(t, h2)
 
@@ -40,6 +74,7 @@ def fig(name, caption, width=16.5):
     w, h = PILImage.open(F / name).size
     nf[0] += 1
     S.append(Image(str(F / name), width=width * cm, height=width * cm * h / w))
+    D.add_picture(str(F / name), width=Cm(min(width, 17))); D.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
     P(f"<b>Şekil {nf[0]}</b> {caption}", cap)
     return nf[0]
 
@@ -52,8 +87,18 @@ def table(df, caption, colw=None, bold_rows=()):
     t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), .3, colors.grey), ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#dde7f3")),
                            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 0), (-1, -1), 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 2)]))
     S.append(t); S.append(Spacer(1, 8))
+    wt = D.add_table(rows=1, cols=len(df.columns)); wt.style = "Table Grid"; wt.alignment = WD_TABLE_ALIGNMENT.CENTER
+    for i, c in enumerate(df.columns):
+        wt.rows[0].cells[i].text = ""; _runs(wt.rows[0].cells[i].paragraphs[0], str(c), bold=True, size=7.5)
+    for ri, r in enumerate(df.values):
+        cells = wt.add_row().cells
+        for i, v in enumerate(r):
+            _runs(cells[i].paragraphs[0], str(v), bold=ri in bold_rows, size=7.5)
+    if colw:
+        for row in wt.rows:
+            for i, cell_ in enumerate(row.cells): cell_.width = Cm(colw[i] / cm)
+    D.add_paragraph()
     return nt[0]
-
 
 rd = lambda n: pd.read_csv(R / n)
 f3 = lambda x: f"{x:.3f}"
@@ -260,4 +305,5 @@ def footer(c, d):
 doc = SimpleDocTemplate(str(ROOT / "report.pdf"), pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=1.8 * cm, bottomMargin=1.8 * cm,
                         title="YSA Vize Projesi - 254312024", author="254312024")
 doc.build(S, onFirstPage=lambda c, d: None, onLaterPages=footer)
-print("report.pdf yazıldı")
+D.save(str(ROOT / "report.docx"))
+print("report.pdf ve report.docx yazıldı")
