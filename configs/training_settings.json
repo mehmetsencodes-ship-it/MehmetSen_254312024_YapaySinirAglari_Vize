@@ -1,0 +1,27 @@
+{
+  "base_seed": 14050,
+  "max_epochs": 150,
+  "early_stopping_patience": 15,
+  "monitor_fraction": 0.15,
+  "scheduler": {
+    "name": "ReduceLROnPlateau",
+    "mode": "min",
+    "factor": 0.5,
+    "patience": 5,
+    "min_lr": 1e-05
+  },
+  "loss": "BCEWithLogitsLoss",
+  "threshold": 0.5,
+  "primary_metric": "average_precision",
+  "outer_cv": {
+    "n_splits": 3,
+    "shuffle": true,
+    "random_state": 655533217
+  },
+  "inner_cv": {
+    "n_splits": 3,
+    "shuffle": true,
+    "random_state_rule": "sub_seed('inner_cv_<outer_fold>')"
+  },
+  "random_search_seed": 566463070
+}

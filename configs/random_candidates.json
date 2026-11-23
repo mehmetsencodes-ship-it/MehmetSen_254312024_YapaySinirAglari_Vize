@@ -1,0 +1,109 @@
+[
+  {
+    "id": "R1",
+    "optimizer": "sgd",
+    "hidden": [
+      64,
+      32
+    ],
+    "activation": "tanh",
+    "lr": 0.002634670535796347,
+    "weight_decay": 1e-05,
+    "batch_size": 64,
+    "scaler": "standard",
+    "dropout": 0.0,
+    "clip": false,
+    "scheduler": true,
+    "momentum": 0.9,
+    "note": "Random Search"
+  },
+  {
+    "id": "R2",
+    "optimizer": "sgd",
+    "hidden": [
+      64,
+      32
+    ],
+    "activation": "relu",
+    "lr": 0.004735986811891785,
+    "weight_decay": 1e-05,
+    "batch_size": 128,
+    "scaler": "standard",
+    "dropout": 0.2,
+    "clip": true,
+    "scheduler": true,
+    "momentum": 0.9,
+    "note": "Random Search"
+  },
+  {
+    "id": "R3",
+    "optimizer": "adam",
+    "hidden": [
+      64,
+      32
+    ],
+    "activation": "relu",
+    "lr": 0.00010026268672044186,
+    "weight_decay": 1e-05,
+    "batch_size": 32,
+    "scaler": "standard",
+    "dropout": 0.0,
+    "clip": true,
+    "scheduler": true,
+    "momentum": null,
+    "note": "Random Search"
+  },
+  {
+    "id": "R4",
+    "optimizer": "adam",
+    "hidden": [
+      64
+    ],
+    "activation": "tanh",
+    "lr": 0.008032623566842671,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "scaler": "standard",
+    "dropout": 0.0,
+    "clip": true,
+    "scheduler": true,
+    "momentum": null,
+    "note": "Random Search"
+  },
+  {
+    "id": "R5",
+    "optimizer": "adamw",
+    "hidden": [
+      64,
+      32
+    ],
+    "activation": "relu",
+    "lr": 0.004653291645451987,
+    "weight_decay": 0,
+    "batch_size": 32,
+    "scaler": "minmax",
+    "dropout": 0.0,
+    "clip": true,
+    "scheduler": true,
+    "momentum": null,
+    "note": "Random Search"
+  },
+  {
+    "id": "R6",
+    "optimizer": "adamw",
+    "hidden": [
+      128,
+      64
+    ],
+    "activation": "tanh",
+    "lr": 0.0005498561394622224,
+    "weight_decay": 0.001,
+    "batch_size": 32,
+    "scaler": "standard",
+    "dropout": 0.0,
+    "clip": true,
+    "scheduler": true,
+    "momentum": null,
+    "note": "Random Search"
+  }
+]

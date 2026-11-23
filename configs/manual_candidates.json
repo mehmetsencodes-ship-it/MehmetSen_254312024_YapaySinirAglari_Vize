@@ -1,0 +1,105 @@
+[
+  {
+    "id": "M1",
+    "optimizer": "adamw",
+    "hidden": [
+      32
+    ],
+    "activation": "relu",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "scaler": "standard",
+    "dropout": 0.0,
+    "clip": false,
+    "scheduler": true,
+    "momentum": null,
+    "note": "Temel konfigürasyon"
+  },
+  {
+    "id": "M2",
+    "optimizer": "adam",
+    "hidden": [
+      32
+    ],
+    "activation": "relu",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "scaler": "standard",
+    "dropout": 0.0,
+    "clip": false,
+    "scheduler": true,
+    "momentum": null,
+    "note": "Optimizer: Adam"
+  },
+  {
+    "id": "M3",
+    "optimizer": "sgd",
+    "hidden": [
+      32
+    ],
+    "activation": "relu",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "scaler": "standard",
+    "dropout": 0.0,
+    "clip": false,
+    "scheduler": true,
+    "momentum": 0.9,
+    "note": "Optimizer: SGD+Momentum(0.9)"
+  },
+  {
+    "id": "M4",
+    "optimizer": "adamw",
+    "hidden": [
+      32
+    ],
+    "activation": "relu",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "scaler": "minmax",
+    "dropout": 0.0,
+    "clip": false,
+    "scheduler": true,
+    "momentum": null,
+    "note": "Ölçekleme: MinMaxScaler"
+  },
+  {
+    "id": "M5",
+    "optimizer": "adamw",
+    "hidden": [
+      64,
+      32
+    ],
+    "activation": "relu",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "scaler": "standard",
+    "dropout": 0.0,
+    "clip": false,
+    "scheduler": true,
+    "momentum": null,
+    "note": "Mimari: (64,32)"
+  },
+  {
+    "id": "M6",
+    "optimizer": "adamw",
+    "hidden": [
+      32
+    ],
+    "activation": "relu",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "scaler": "standard",
+    "dropout": 0.0,
+    "clip": false,
+    "scheduler": false,
+    "momentum": null,
+    "note": "Scheduler kapalı"
+  }
+]

@@ -1,0 +1,13 @@
+id,optimizer,hidden,activation,lr,weight_decay,batch_size,scaler,dropout,clip,scheduler
+M1,adamw,32,relu,0.001,0.0001,64,standard,0.0,False,True
+M2,adam,32,relu,0.001,0.0001,64,standard,0.0,False,True
+M3,sgd,32,relu,0.001,0.0001,64,standard,0.0,False,True
+M4,adamw,32,relu,0.001,0.0001,64,minmax,0.0,False,True
+M5,adamw,64x32,relu,0.001,0.0001,64,standard,0.0,False,True
+M6,adamw,32,relu,0.001,0.0001,64,standard,0.0,False,False
+R1,sgd,64x32,tanh,0.002634670535796347,1e-05,64,standard,0.0,False,True
+R2,sgd,64x32,relu,0.004735986811891785,1e-05,128,standard,0.2,True,True
+R3,adam,64x32,relu,0.00010026268672044186,1e-05,32,standard,0.0,True,True
+R4,adam,64,tanh,0.008032623566842671,0.0001,64,standard,0.0,True,True
+R5,adamw,64x32,relu,0.004653291645451987,0.0,32,minmax,0.0,True,True
+R6,adamw,128x64,tanh,0.0005498561394622224,0.001,32,standard,0.0,True,True

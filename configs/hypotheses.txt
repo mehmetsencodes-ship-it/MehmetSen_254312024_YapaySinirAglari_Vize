@@ -1,0 +1,6 @@
+H1 Optimizer: SGD+Momentum aynı LR=1e-3 ile Adam/AdamW'dan daha yavasdir (M3 < M1, M2); Adam ~ AdamW.
+H2 Olcekleme: MinMax (M4) ve Standard (M1) benzer; kirpma/RobustScaler kucuk iyilestirme saglayabilir.
+H3 Kapasite: Daha derin ag (M5) belirgin iyilestirme getirmez, asiri ogrenme egilimi artar.
+H4 Scheduler: ReduceLROnPlateau (M1) kapaliya (M6) gore esit/biraz yuksek AP ve daha kararli en iyi epoch verir.
+H5 Sinif dengesizligi: Accuracy yaniltici; 0.50 esiginde duyarlilik dusuk, ozgullu yuksek. Secim AP ile yapilir.
+H6 Dogrusal referans: Logistic Regression MLP ile yarisabilir duzeydedir.
