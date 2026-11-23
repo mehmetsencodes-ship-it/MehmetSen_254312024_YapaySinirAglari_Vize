@@ -1,0 +1,230 @@
+{
+  "selection_rule": "Tüm geliştirme kümesinde 3 katlı iç CV; en yüksek ortalama AP",
+  "winner_method": "Random",
+  "winner_id": "R5",
+  "winner_inner_AP_mean": 0.41980410491894543,
+  "winner_inner_AP_sd": 0.015738214038398146,
+  "best_manual": {
+    "id": "M4",
+    "mean_AP": 0.4166841046161675,
+    "sd_AP": 0.015979963172450717
+  },
+  "best_random": {
+    "id": "R5",
+    "mean_AP": 0.41980410491894543,
+    "sd_AP": 0.015738214038398146
+  },
+  "config": {
+    "id": "R5",
+    "optimizer": "adamw",
+    "hidden": [
+      64,
+      32
+    ],
+    "activation": "relu",
+    "lr": 0.004653291645451987,
+    "weight_decay": 0,
+    "batch_size": 32,
+    "scaler": "minmax",
+    "dropout": 0.0,
+    "clip": true,
+    "scheduler": true,
+    "momentum": null,
+    "note": "Random Search"
+  },
+  "threshold": 0.5,
+  "max_epochs": 150,
+  "final_training": {
+    "architecture": [
+      64,
+      32
+    ],
+    "optimizer": "adamw",
+    "scaler": "minmax",
+    "clip": true,
+    "imputer": "median (sayısal), unknown ayrı kategori",
+    "init_seeds": {
+      "seed_1 (birincil)": 1137773720,
+      "seed_2": 1280573470,
+      "seed_3": 1122847195
+    },
+    "primary": "seed_1 (birincil)",
+    "best_epoch": {
+      "seed_1 (birincil)": 6,
+      "seed_2": 8,
+      "seed_3": 9
+    },
+    "preprocessing_state": {
+      "imputer_median": {
+        "age": 38.0,
+        "campaign": 2.0,
+        "pdays": 5.0,
+        "previous": 0.0,
+        "emp.var.rate": 1.1,
+        "cons.price.idx": 93.876,
+        "cons.conf.idx": -41.8,
+        "euribor3m": 4.857,
+        "nr.employed": 5191.0
+      },
+      "scaler": "minmax",
+      "scaler_stats": {
+        "scale_": [
+          0.022727272727272728,
+          0.08333333333333333,
+          0.25,
+          0.3333333333333333,
+          0.20833333333333334,
+          0.4166666666666657,
+          0.04950495049504951,
+          0.23304591004427871,
+          0.003780718336483932
+        ],
+        "min_": [
+          -0.5227272727272727,
+          -0.08333333333333333,
+          -0.75,
+          0.0,
+          0.7083333333333334,
+          -38.41708333333324,
+          2.4752475247524752,
+          -0.1577720810999767,
+          -18.765973534971646
+        ],
+        "data_min_": [
+          23.0,
+          1.0,
+          3.0,
+          0.0,
+          -3.4,
+          92.201,
+          -50.0,
+          0.677,
+          4963.6
+        ],
+        "data_max_": [
+          67.0,
+          13.0,
+          7.0,
+          3.0,
+          1.4,
+          94.601,
+          -29.8,
+          4.968,
+          5228.1
+        ],
+        "data_range_": [
+          44.0,
+          12.0,
+          4.0,
+          3.0,
+          4.8,
+          2.4000000000000057,
+          20.2,
+          4.291,
+          264.5
+        ]
+      },
+      "clip_thresholds": {
+        "lo": [
+          23.0,
+          1.0,
+          3.0,
+          0.0,
+          -3.4,
+          92.201,
+          -50.0,
+          0.677,
+          4963.6
+        ],
+        "hi": [
+          67.0,
+          13.0,
+          7.0,
+          3.0,
+          1.4,
+          94.601,
+          -29.8,
+          4.968,
+          5228.1
+        ]
+      },
+      "onehot_categories": {
+        "job": [
+          "admin.",
+          "blue-collar",
+          "entrepreneur",
+          "housemaid",
+          "management",
+          "retired",
+          "self-employed",
+          "services",
+          "student",
+          "technician",
+          "unemployed",
+          "unknown"
+        ],
+        "marital": [
+          "divorced",
+          "married",
+          "single",
+          "unknown"
+        ],
+        "education": [
+          "basic.4y",
+          "basic.6y",
+          "basic.9y",
+          "high.school",
+          "illiterate",
+          "professional.course",
+          "university.degree",
+          "unknown"
+        ],
+        "default": [
+          "no",
+          "unknown",
+          "yes"
+        ],
+        "housing": [
+          "no",
+          "unknown",
+          "yes"
+        ],
+        "loan": [
+          "no",
+          "unknown",
+          "yes"
+        ],
+        "contact": [
+          "cellular",
+          "telephone"
+        ],
+        "month": [
+          "apr",
+          "aug",
+          "dec",
+          "jul",
+          "jun",
+          "mar",
+          "may",
+          "nov",
+          "oct",
+          "sep"
+        ],
+        "day_of_week": [
+          "fri",
+          "mon",
+          "thu",
+          "tue",
+          "wed"
+        ],
+        "poutcome": [
+          "failure",
+          "nonexistent",
+          "success"
+        ]
+      },
+      "n_features_after_prep": 63,
+      "n_trainable_params": 6209
+    }
+  }
+}

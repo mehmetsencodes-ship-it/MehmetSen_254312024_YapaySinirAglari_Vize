@@ -1,0 +1,12 @@
+{
+  "declared_before_test_labels": true,
+  "primary_model": "MLP R5",
+  "primary_init_seed": 1137773720,
+  "init_seeds": {
+    "seed_1 (birincil)": 1137773720,
+    "seed_2": 1280573470,
+    "seed_3": 1122847195
+  },
+  "monitor_split_seed": 746560581,
+  "threshold": 0.5
+}
