@@ -1,0 +1,6 @@
+kategori,FN,FP,TN,TP,özellik
+failure,12.8,1.2,86.0,0.0,poutcome
+nonexistent,7.5,0.7,91.3,0.4,poutcome
+success,20.6,20.6,11.8,47.1,poutcome
+cellular,10.1,2.5,83.8,3.6,contact
+telephone,6.0,0.0,94.0,0.0,contact

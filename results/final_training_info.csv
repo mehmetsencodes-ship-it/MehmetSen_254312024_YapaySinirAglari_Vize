@@ -1,0 +1,4 @@
+,best_epoch,stop_epoch,hit_max_epochs,nan_loss,best_monitor_loss,train_time_s,n_params,n_warnings,n_features_after_prep
+seed_1 (birincil),6,21,False,False,0.27811339497566223,0.6218188000202645,6209,0,63
+seed_2,8,23,False,False,0.26746031641960144,0.6951248000259511,6209,0,63
+seed_3,9,24,False,False,0.2769204378128052,0.7370760999910999,6209,0,63

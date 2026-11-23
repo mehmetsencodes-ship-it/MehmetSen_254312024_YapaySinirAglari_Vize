@@ -1,0 +1,20 @@
+özellik,tür,benzersiz,eksik(NaN),unknown,özel kod
+age,sayısal,63,0,0,0
+job,kategorik,12,0,30,0
+marital,kategorik,4,0,7,0
+education,kategorik,8,0,132,0
+default,kategorik,3,0,638,0
+housing,kategorik,3,0,85,0
+loan,kategorik,3,0,85,0
+contact,kategorik,2,0,0,0
+month,kategorik,10,0,0,0
+day_of_week,kategorik,5,0,0,0
+campaign,sayısal,24,0,0,0
+pdays,sayısal,20,0,0,3175
+previous,sayısal,7,0,0,0
+poutcome,kategorik,3,0,0,2819
+emp.var.rate,sayısal,10,0,0,0
+cons.price.idx,sayısal,26,0,0,0
+cons.conf.idx,sayısal,26,0,0,0
+euribor3m,sayısal,219,0,0,0
+nr.employed,sayısal,11,0,0,0

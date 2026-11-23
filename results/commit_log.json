@@ -1,0 +1,32 @@
+[
+  {
+    "message": "Konfigurasyonlar, hipotezler ve veri bolmesi nested CV oncesinde donduruldu",
+    "files": [
+      "configs",
+      "results/dataset_split.csv",
+      "results/seeds.csv",
+      "src",
+      ".gitignore"
+    ],
+    "commit": "a90aaaf3c253f33e8fa5cb8b361b93ed22dfb8cd",
+    "time": "2026-11-23 22:44:08",
+    "git_output": "[master (root-commit) a90aaaf] Konfigurasyonlar, hipotezler ve veri bolmesi nested CV oncesinde donduruldu\n 11 files changed, 4905 insertions(+)\n create mode 100644 .gitignore\n create mode 100644 configs/all_candidates.csv\n create mode 100644 configs/hypotheses.txt\n create mode 100644 configs/manual"
+  },
+  {
+    "message": "Nihai konfigurasyon, kod surumu ve etiketsiz test tahminleri kilitlendi (test etiketleri okunmadan once)",
+    "files": [
+      "results/test_predictions_locked.csv",
+      "results/final_hyperparameters.json",
+      "results/final_declaration.json",
+      "results/final_selection_inner_cv.csv",
+      "results/final_selection_summary.csv",
+      "src",
+      "tools",
+      "*.ipynb",
+      "README.md"
+    ],
+    "commit": "7aec654fdc5c12610abe34a154e6623bb59ca873",
+    "time": "2026-11-23 22:46:00",
+    "git_output": "[master 7aec654] Nihai konfigurasyon, kod surumu ve etiketsiz test tahminleri kilitlendi (test etiketleri okunmadan once)\n 13 files changed, 5397 insertions(+)\n create mode 100644 01_eda.ipynb\n create mode 100644 02_nested_cv.ipynb\n create mode 100644 03_final_test.ipynb\n create mode 100644 README.m"
+  }
+]
